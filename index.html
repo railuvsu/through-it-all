@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Through It All: Create Your ID</title>
+  <meta name="claude:search" content="The invitation to CYF Year-End Fellowship 2026, themed Through It All, in a music year-in-review style. Guests add a photo and name, claim one exclusive song, preview their ID card live and save it.">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="year-end.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"></div>
+  <div id="load">Through It All<div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Getting your invitation ready…</small><b></b></div>
+  <main>
+    <h1>Create Your ID</h1>
+    <p>You are invited to CYF Year-End Fellowship 2026<br><b>December 28, 2026 • 4:00 PM<br>FCC Rizal, Laguna</b></p>
+    <div id="ask">
+      <h2>Can you make it?</h2>
+      <input id="name" placeholder="Your name" maxlength="24" aria-label="Your name">
+      <button id="yes">Yes, I’m coming</button>
+      <button id="no">Sorry, I can’t make it</button>
+    </div>
+    <p id="rsvp" role="status"></p>
+    <div id="idpart" hidden>
+      <canvas id="c" width="800" height="1100" aria-label="Your ID card preview"></canvas>
+      <label>Upload your picture (optional)<input id="file" type="file" accept="image/*"></label>
+      <small>When you submit, your ID is sent to the organizer for printing.</small>
+      <label>Zoom photo<input id="zoom" type="range" min="1" max="3" step="0.05" value="1"></label>
+      <small>When you submit, your ID with your photo is sent to the organizer for printing.</small>
+
+      <h2>Pick your song</h2>
+      <p id="status" role="status">Loading songs…</p>
+
+      <div class="song-tools">
+        <input id="search" type="search" placeholder="Search song or artist…" aria-label="Search song or artist">
+        <button id="filterAvail" type="button" class="chip" aria-pressed="false">Available only</button>
+      </div>
+      <div id="list" role="list"></div>
+
+      <button class="cta" id="save">Submit my ID</button>
+      <p id="sent" role="status">This is a preview. Your printed ID will be given to you at the Year-End Fellowship.</p>
+      <div id="admin"></div>
+      <button id="back1">Change my RSVP</button>
+    </div>
+    <div id="outfit" hidden>
+      <h2>Pick your album</h2>
+      <p id="got"></p>
+      <p>Your album sets your outfit colors.</p>
+      <div id="albums"></div>
+      <div id="pal" role="status"></div>
+      <button id="back3">Back to my ID</button>
+    </div>
+    <div id="bye" hidden>
+      <h2>We’ll miss you</h2>
+      <p>We’re sad you can’t join us this time. The fellowship won’t be quite the same without you.</p>
+      <p>Through it all, you’re still part of our family. We’re praying for you and hope to see you soon. God bless!</p>
+      <button id="back2">Change my RSVP</button>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="backend.js"></script>
+<script src="year-end.js"></script>
+</body>
+</html>
