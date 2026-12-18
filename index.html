@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Through It All: Create Your ID</title>
+  <title>Unwrapped: Through It All</title>
   <meta name="claude:search" content="The invitation to CYF Year-End Fellowship 2026, themed Through It All, in a music year-in-review style. Guests add a photo and name, claim one exclusive song, preview their ID card live and save it.">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Montserrat:ital,wght@0,300;0,400;0,700;0,800;1,400&family=Unbounded:wght@600;800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="year-end.css">
@@ -12,6 +12,11 @@
   <div id="bg" aria-hidden="true"></div>
   <div id="load">Through It All<div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Getting your invitation ready…</small><b></b></div>
   <main>
+    <div id="browserWarn" class="browser-warn" hidden>
+  <span>Opening in Messenger? Tap <b>⋮</b> or <b>Share</b> → <b>Open in Chrome / Safari</b> so your ID & song stay saved.</span>
+  <button id="dismissWarn" type="button" aria-label="Dismiss notice">✕</button>
+</div>
+
     <h1>Create Your ID</h1>
     <p>You are invited to CYF Year-End Fellowship 2026<br><b>December 28, 2026 • 4:00 PM<br>FCC Rizal, Laguna</b></p>
     <div id="ask">
@@ -24,7 +29,7 @@
     <div id="idpart" hidden>
       <canvas id="c" width="935" height="1288" aria-label="Your ID card preview"></canvas>
       <label class="upload">Upload your picture (optional)<input id="file" type="file" accept="image/*"></label>
-      <label>Zoom photo<input id="zoom" type="range" min="1" max="3" step="0.05" value="1"></label>
+      <label>Zoom photo<input id="zoom" type="range" min="0.6" max="3" step="0.05" value="1"></label>
       <small>Drag the photo on the card to move it.</small>
       <p>Pick your ID color</p>
       <div id="colors"></div>
@@ -53,8 +58,8 @@
       <button id="back3">Back to my ID</button>
     </div>
     <div id="bye" hidden>
-      <h2>We’ll miss you 🥺</h2>
-      <p>We’re sad you can’t join us this time. The fellowship won’t be quite the same without you.</p>
+      <h2>Thank you for letting us know</h2>
+      <p>We understand that you are unable to join us, and that's fine.</p>
       <p>Through it all, you’re still part of our family. We’re praying for you and hope to see you soon. God bless!</p>
       <button id="back2">Change my RSVP</button>
     </div>

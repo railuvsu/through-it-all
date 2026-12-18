@@ -221,7 +221,7 @@ function draw() {
   x.fillStyle = '#fdfdfd'; x.fillRect(99, 75, 550, 550);
   if (img) {
     const s = 550 / Math.min(img.width, img.height) * $('zoom').value;
-    const mx = Math.max(0, img.width * s / 2 - 275), my = Math.max(0, img.height * s / 2 - 275);
+    const mx = Math.max(0, img.width * s / 2 - 275) + 160, my = Math.max(0, img.height * s / 2 - 275) + 160;
     panX = Math.max(-mx, Math.min(mx, panX)); panY = Math.max(-my, Math.min(my, panY));
     x.drawImage(img, 374 + panX - img.width * s / 2, 350 + panY - img.height * s / 2, img.width * s, img.height * s);
   } else {
@@ -393,7 +393,7 @@ $('name').oninput = $('zoom').oninput = draw;
   cv.addEventListener('pointerdown', e => {
     if (!img) return;
     const [px, py] = at(e);
-    if (Math.hypot(px - 374, py - 350) > 275) return;
+    if (Math.hypot(px - 374, py - 350) > 340) return;
     last = [e.clientX, e.clientY];
     cv.setPointerCapture(e.pointerId);
     cv.style.cursor = 'grabbing';
@@ -424,6 +424,16 @@ draw();
 Promise.all(['700 80px Oswald','400 37px Oswald','300 54px Montserrat','700 29px Montserrat','800 40px Montserrat','italic 400 34px Montserrat'].map(f => document.fonts.load(f))).then(draw, draw);
 buildColors();
 setTimeout(() => $('load').hidden = true, 3000);
+
+// Show banner only in Messenger / Facebook / Instagram in-app browsers
+if (/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent)) {
+  const warn = $('browserWarn');
+  if (warn) {
+    warn.hidden = false;
+    $('dismissWarn').onclick = () => { warn.hidden = true; };
+  }
+}
+
 
 function step(g) {
   $('outfit').hidden = true;

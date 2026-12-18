@@ -402,3 +402,32 @@ input[type="file"] { font-size: 0.9rem; }
   font-size: 1rem;
   text-align: center;
 }
+.browser-warn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto 18px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 224, 122, 0.45);
+  background: rgba(244, 224, 122, 0.14);
+  backdrop-filter: blur(8px);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #fff3b8;
+  text-align: left;
+}
+.browser-warn[hidden] { display: none; }
+.browser-warn button {
+  width: auto;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: #fff3b8;
+  font-size: 1rem;
+  text-align: center;
+}
