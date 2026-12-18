@@ -32,7 +32,7 @@ body {
   position: absolute;
   inset: 0;
   filter: blur(85px);
-  opacity: 0.55;
+  opacity: 0.8;
   will-change: transform;
 }
 
@@ -41,7 +41,7 @@ body {
     radial-gradient(circle at 22% 28%, #5a45c9 0%, transparent 48%),
     radial-gradient(circle at 78% 22%, #ffd98a 0%, transparent 42%),
     radial-gradient(circle at 65% 78%, #4b6fd0 0%, transparent 50%);
-  animation: wrap1 16s ease-in-out infinite alternate;
+  animation: wrap1 9s ease-in-out infinite alternate;
 }
 
 #bg::after {
@@ -49,19 +49,23 @@ body {
     radial-gradient(circle at 75% 65%, #9cc8ff 0%, transparent 45%),
     radial-gradient(circle at 25% 75%, #a8d46f 0%, transparent 42%),
     radial-gradient(circle at 48% 45%, #332766 0%, transparent 55%);
-  animation: wrap2 21s ease-in-out infinite alternate;
+  animation: wrap2 12s ease-in-out infinite alternate;
 }
 
 @keyframes wrap1 {
-  0% { transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg); }
-  50% { transform: translate3d(5%, 6%, 0) scale(1.12) rotate(8deg); }
-  100% { transform: translate3d(-3%, 8%, 0) scale(1.04) rotate(-6deg); }
+  0% { transform: translate3d(-14%, -10%, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(12%, 14%, 0) scale(1.25) rotate(25deg); }
+  100% { transform: translate3d(-8%, 16%, 0) scale(1.08) rotate(-20deg); }
 }
 
 @keyframes wrap2 {
-  0% { transform: translate3d(6%, 5%, 0) scale(1.08) rotate(0deg); }
-  50% { transform: translate3d(-6%, -4%, 0) scale(0.96) rotate(-10deg); }
-  100% { transform: translate3d(4%, -7%, 0) scale(1.1) rotate(7deg); }
+  0% { transform: translate3d(14%, 10%, 0) scale(1.15) rotate(0deg); }
+  50% { transform: translate3d(-14%, -10%, 0) scale(0.95) rotate(-28deg); }
+  100% { transform: translate3d(10%, -16%, 0) scale(1.25) rotate(22deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bg::before, #bg::after { animation: none; }
 }
 
 main {
@@ -235,7 +239,9 @@ small { display: block; text-align: center; opacity: 0.7; }
   position: fixed;
   inset: 0;
   z-index: 9;
-  background: radial-gradient(circle at 50% 40%, #4a389c, #141319 70%);
+  background: #141319;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -278,3 +284,91 @@ small { display: block; text-align: center; opacity: 0.7; }
 #colors { display: flex; justify-content: center; gap: 14px; margin: 8px 0 18px; }
 #colors .swatch { width: 44px; height: 44px; padding: 0; margin: 0; border-radius: 50%; border: 3px solid transparent; }
 #colors .swatch.on { border-color: #fff; transform: scale(1.12); }
+
+/* Loading screen uses the same moving aurora as the page */
+#load::before,
+#load::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(85px);
+  opacity: 0.8;
+  will-change: transform;
+}
+#load::before {
+  background:
+    radial-gradient(circle at 22% 28%, #5a45c9 0%, transparent 48%),
+    radial-gradient(circle at 78% 22%, #ffd98a 0%, transparent 42%),
+    radial-gradient(circle at 65% 78%, #4b6fd0 0%, transparent 50%);
+  animation: wrap1 9s ease-in-out infinite alternate;
+}
+#load::after {
+  background:
+    radial-gradient(circle at 75% 65%, #9cc8ff 0%, transparent 45%),
+    radial-gradient(circle at 25% 75%, #a8d46f 0%, transparent 42%),
+    radial-gradient(circle at 48% 45%, #332766 0%, transparent 55%);
+  animation: wrap2 12s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  #load::before, #load::after { animation: none; }
+}
+
+.upload { display: block; margin-top: 36px; }
+
+/* ---------- Mobile + desktop friendly ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; }
+button, input, label { touch-action: manipulation; }
+h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+#idpart[hidden], #outfit[hidden], #bye[hidden], #ask[hidden] { display: none; }
+
+/* 16px+ inputs stop iPhones from zooming in when typing */
+input, .song-tools input { font-size: 16px; }
+input[type="range"] { padding: 0; height: 36px; border: none; background: none; backdrop-filter: none; accent-color: #b3a6ff; }
+input[type="file"] { font-size: 0.9rem; }
+.song-row { min-height: 52px; }
+#list { max-height: min(360px, 55vh); }
+.badge.taken { max-width: 90px; }
+
+/* small phones */
+@media (max-width: 380px) {
+  main { padding: 24px 12px; }
+  .song-tools { flex-wrap: wrap; }
+  .song-tools .chip { width: 100%; }
+  #colors { gap: 10px; }
+  #colors .swatch { width: 40px; height: 40px; }
+}
+
+/* tablets */
+@media (min-width: 600px) {
+  main { max-width: 520px; padding: 44px 24px; }
+}
+
+/* desktop: ID preview stays in view on the left, controls on the right */
+@media (min-width: 960px) {
+  main { max-width: 1040px; padding: 56px 32px; }
+  main > h1, main > p, #ask, #outfit, #bye, #admin { max-width: 480px; margin-left: auto; margin-right: auto; }
+  #idpart:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: start;
+  }
+  #idpart > * { grid-column: 2; }
+  #idpart > canvas {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 24px;
+    border-radius: 6px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  #idpart > .upload { margin-top: 0; }
+  #list { max-height: 440px; }
+  button:hover:not(:disabled) { border-color: #b3a6ff; }
+}
+
+/* more room above the Back to my ID button */
+#back3 { margin-top: 56px; }

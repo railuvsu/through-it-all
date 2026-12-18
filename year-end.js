@@ -112,7 +112,7 @@ const THEMES = [
   { name: 'Yellow', accent: '#F4E07A', dark: '#7d7440', strip: ['#B3A6F0', '#F4E07A'] },
   { name: 'Teal',   accent: '#80D8D0', dark: '#3f7772', strip: ['#B3A6F0', '#80D8D0'] },
   { name: 'Lime',   accent: '#D2EE6C', dark: '#6b7a2e', strip: ['#8FD3A8', '#D2EE6C'] },
-  { name: 'Gold',   accent: '#DCAA55', dark: '#66713a', strip: ['#E8967A', '#ECC05C'] },
+  { name: 'Red',    accent: '#FF7A7A', dark: '#8a3b3f', strip: ['#F6B7A8', '#E5484D'] },
   { name: 'Purple', accent: '#A99BDD', dark: '#5f5388', strip: ['#A89AE0', '#8A63D2'] }
 ];
 let theme = 0, tex;
@@ -544,3 +544,4 @@ function watchRsvp() {
     list();
   }, () => say('Could not load songs. Please reload.'));
 })();
+
