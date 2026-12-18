@@ -176,7 +176,7 @@ function draw() {
   x.globalAlpha = 0.5; x.drawImage(texture(), 0, 0); x.globalAlpha = 1;
 
   x.fillStyle = '#000';
-  // THROUGH IT ALL in Montserrat, sized to fit the strip
+   // THROUGH IT ALL in Montserrat, sized to fit the strip
   x.font = '800 100px Montserrat, sans-serif';
   const capRatio = (x.measureText('H').actualBoundingBoxAscent || 70) / 100;
   let ts2 = Math.min(64, 36 / capRatio);
@@ -209,7 +209,7 @@ function draw() {
   x.fillText('2026 YEAR END FELLOWSHIP', 0, 0);
   x.restore();
   x.textAlign = 'center';
-  x.font = '700 88px Oswald, sans-serif';
+  x.font = '700 94px "Barlow Condensed", sans-serif'; // <-- Track No. goes here
   x.fillText(pick < 0 ? '00' : String(pick + 1).padStart(2, '0'), 877, 1225);
   x.font = '400 19px Montserrat, sans-serif';
   x.fillText('TRACK NO.', 877, 1266);
@@ -238,7 +238,7 @@ function draw() {
   const title = pick < 0 ? 'Pick Your Song' : SONGS[pick];
   let ts = 150, lines;
   for (; ts > 50; ts -= 4) {
-    x.font = `700 ${ts}px Oswald, sans-serif`;
+    x.font = `700 ${ts}px "Barlow Condensed", sans-serif`;
     if (x.measureText(title).width <= 735 && ts <= 150) { lines = [title]; if (ts >= 100 || !title.includes(' ')) break; }
     const two = wrap(title, 735, 2);
     if (two.length <= 2 && two.every(l => x.measureText(l).width <= 735)) { lines = two; break; }
@@ -248,8 +248,9 @@ function draw() {
 
   // name
   x.fillStyle = '#fff';
-  x.font = '300 54px Montserrat, sans-serif';
-  x.fillText($('name').value.trim() || 'Name', 32, 1070, 740);
+  x.font = '800 46px Unbounded, sans-serif';
+  x.fillText($('name').value.trim() || 'Name', 32, 1068, 740);
+
 
   // divider and details
   x.fillStyle = th.dark; x.fillRect(25, 1093, 720, 4);
@@ -265,7 +266,7 @@ function draw() {
   const detail = (text, width) => {
     let size = 37, lines;
     do {
-      x.font = `400 ${size}px Oswald, sans-serif`;
+      x.font = `400 ${size}px "Barlow Condensed", sans-serif`;
       lines = wrap(text, width, 2);
     } while (lines.some(l => x.measureText(l).width > width) && (size -= 1) > 22);
     return lines;
@@ -275,7 +276,7 @@ function draw() {
   x.textAlign = 'center';
   const albumLines = detail(info[2].toUpperCase(), 250);
   albumLines.forEach((l, i) => x.fillText(l, 447, 1203 + i * 45));
-  x.font = '400 37px Oswald, sans-serif';
+  x.font = '400 40px "Barlow Condensed", sans-serif';
   x.fillText(info[1], 681, 1203);
   x.textAlign = 'left';
 }
@@ -421,9 +422,19 @@ $('file').onchange = e => {
 
 list();
 draw();
-Promise.all(['700 80px Oswald','400 37px Oswald','300 54px Montserrat','700 29px Montserrat','800 40px Montserrat','italic 400 34px Montserrat'].map(f => document.fonts.load(f))).then(draw, draw);
+Promise.all([
+  '700 80px "Barlow Condensed"',
+  '400 40px "Barlow Condensed"',
+  '800 46px Unbounded',
+  '300 54px Montserrat',
+  '700 29px Montserrat',
+  '800 40px Montserrat',
+  'italic 400 34px Montserrat'
+].map(f => document.fonts.load(f))).then(draw, draw);
+
 buildColors();
 setTimeout(() => $('load').hidden = true, 3000);
+
 
 // Show banner only in Messenger / Facebook / Instagram in-app browsers
 if (/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent)) {
