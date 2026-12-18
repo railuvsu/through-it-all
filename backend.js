@@ -1,6 +1,6 @@
 // Paste your two values from Supabase (Project Settings > API)
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-PUBLISHABLE-OR-ANON-KEY'; // never the secret/service_role key
+const SUPABASE_URL = 'https://jncpqhrvsybyqnbqduyk.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'jncpqhrvsybyqnbqduyk'; // never the secret/service_role key
 const ADMIN_EMAIL = 'riana.monserrat07@gmail.com';
 
 (() => {

@@ -11,7 +11,7 @@ alter table public.docs enable row level security;
 grant select, insert, update, delete on public.docs to authenticated;
 
 create function public.is_admin() returns boolean language sql stable as
-$$ select coalesce(auth.jwt() ->> 'email', '') = 'riiy4na@gmail.com' $$;
+$$ select coalesce(auth.jwt() ->> 'email', '') = 'riana.monserrat07@gmail.com' $$;
 
 -- Photos (ids) are visible only to their sender and the organizer
 create policy "read" on public.docs for select to authenticated
