@@ -397,6 +397,16 @@ Promise.all(['700 80px Oswald','400 37px Oswald','300 54px Montserrat','700 29px
 buildColors();
 setTimeout(() => $('load').hidden = true, 3000);
 
+// Show banner only in Messenger / Facebook / Instagram in-app browsers
+if (/FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent)) {
+  const warn = $('browserWarn');
+  if (warn) {
+    warn.hidden = false;
+    $('dismissWarn').onclick = () => { warn.hidden = true; };
+  }
+}
+
+
 function step(g) {
   $('outfit').hidden = true;
   $('ask').hidden = g !== null;
