@@ -374,7 +374,7 @@ async function choose(i) {
       say('“' + SONGS[i] + '” is yours!');
     }
   } catch (e) {
-    say('Could not save your pick. Ask the organizer to give you edit access, then reload.');
+    say('Could not save your pick. Please try again.');
   }
   busy = false;
   draw();
@@ -416,7 +416,7 @@ async function rsvp(going) {
     await db.doc('rsvp/' + uid).set({ name, going });
     $('rsvp').textContent = 'Your answer is saved.';
   } catch (e) {
-    $('rsvp').textContent = 'Your RSVP was not saved. Ask the organizer for edit access.';
+    $('rsvp').textContent = 'Your RSVP was not saved. Please try again.';
   }
 }
 
@@ -515,8 +515,9 @@ function watchRsvp() {
       $('admin').replaceChildren(h, ...q.docs.map(s => {
         const r = s.data(), b = document.createElement('button');
         b.textContent = 'Download ID: ' + r.name;
-        b.onclick = () => {
-          const bytes = Uint8Array.from(atob(r.data.split(',')[1]), c => c.charCodeAt(0));
+        b.onclick = async () => {
+          const dataUrl = r.fetchData ? await r.fetchData() : r.data;
+          const bytes = Uint8Array.from(atob(dataUrl.split(',')[1]), c => c.charCodeAt(0));
           d.save({ filename: 'id-' + s.id + '.jpg', data: new Blob([bytes], { type: 'image/jpeg' }) }).catch(() => note('The ID was not downloaded.'));
         };
         return b;

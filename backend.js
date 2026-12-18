@@ -1,41 +1,49 @@
-// Paste your two values from Supabase (Project Settings > API)
-const SUPABASE_URL = 'https://jncpqhrvsybyqnbqduyk.supabase.co/rest/v1/';
-const SUPABASE_KEY = 'jncpqhrvsybyqnbqduyk'; // never the secret/service_role key
-const ADMIN_EMAIL = 'riana.monserrat07@gmail.com';
+// Paste the Web app URL you get after deploying Code.gs (it ends in /exec)
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrFqUnOHlrR6huvhm4D6dfXr5nd6g88Tyr5ea5LlZBx1HXr_B6bou2I6kBNqc1-FU0/exec';
 
 (() => {
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const table = () => sb.from('docs');
-  const check = res => { if (res.error) throw res.error; return res.data; };
+  const mem = {};
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
+  };
+  const uid = store.get('rewind-uid') || (() => {
+    const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)).replace(/-/g, '');
+    store.set('rewind-uid', v);
+    return v;
+  })();
 
-  const login = (async () => {
-    let { data: { session } } = await sb.auth.getSession();
-    // Owner login: open your site with ?admin at the end of the address
-    if (location.search.includes('admin') && session?.user.email !== ADMIN_EMAIL) {
-      const password = prompt('Organizer password');
-      if (password) {
-        const res = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
-        if (res.error) alert('Wrong password'); else session = res.data.session;
-      }
+  let password = '';
+  const api = async (action, body = {}) => {
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // keeps it a simple request, no CORS preflight
+      body: JSON.stringify({ action, uid, password, ...body })
+    });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error);
+    return json;
+  };
+
+  let owner = false;
+  const ready = (async () => {
+    if (location.search.includes('admin')) {
+      const p = prompt('Organizer password');
+      if (p) { password = p; owner = (await api('admin')).admin; if (!owner) { password = ''; alert('Wrong password'); } }
     }
-    if (!session) session = check(await sb.auth.signInAnonymously()).session;
-    return session.user;
   })();
 
   const db = {
     doc(path) {
       const [col, id] = path.split('/');
       return {
-        acquire: async () => ({ acquired: true }), // the database itself blocks double picks
+        acquire: async () => ({ acquired: true }), // the script checks and locks on save
         async get() {
-          const row = check(await table().select('data').match({ col, id }).maybeSingle());
-          return { exists: !!row, data: () => row.data };
+          const { row } = await api('get', { col, id });
+          return { exists: !!row, data: () => row && row.data };
         },
-        async set(data) {
-          const user = await login;
-          check(await table().upsert({ col, id, data, uid: user.id }));
-        },
-        async delete() { check(await table().delete().match({ col, id })); }
+        async set(data) { await api('set', { col, id, data }); },
+        async delete() { await api('delete', { col, id }); }
       };
     },
     collection(col) {
@@ -43,15 +51,24 @@ const ADMIN_EMAIL = 'riana.monserrat07@gmail.com';
         onSnapshot(callback, onError) {
           let last;
           const load = async () => {
-            try {
-              const rows = check(await table().select('id,data').eq('col', col).order('id'));
-              const now = JSON.stringify(rows);
-              if (now !== last) {
-                last = now;
-                callback({ docs: rows.map(r => ({ id: r.id, data: () => r.data })) });
-              }
-            } catch (e) { onError(e); }
-            setTimeout(load, col === 'ids' ? 60000 : 5000);
+            if (!document.hidden) {
+              try {
+                const { rows } = await api('list', { col });
+                const now = JSON.stringify(rows);
+                if (now !== last) {
+                  last = now;
+                  callback({
+                    docs: rows.map(r => ({
+                      id: r.id,
+                      data: () => col === 'ids'
+                        ? { name: r.data.name, fetchData: async () => (await api('getid', { col, id: r.id })).dataUrl }
+                        : r.data
+                    }))
+                  });
+                }
+              } catch (e) { if (last === undefined) onError(e); }
+            }
+            setTimeout(load, col === 'ids' ? 60000 : 10000);
           };
           load();
         }
@@ -59,10 +76,7 @@ const ADMIN_EMAIL = 'riana.monserrat07@gmail.com';
     }
   };
 
-  const user = {
-    id: async () => (await login).id,
-    isOwner: async () => (await login).email === ADMIN_EMAIL
-  };
+  const user = { id: async () => uid, isOwner: async () => { await ready; return owner; } };
 
   const downloads = {
     async save({ filename, data }) {
@@ -76,7 +90,8 @@ const ADMIN_EMAIL = 'riana.monserrat07@gmail.com';
 
   window.claude = {
     use: async name => {
-      try { await login; } catch (e) { console.error(e); return null; }
+      if (SCRIPT_URL.indexOf('PASTE') === 0) return null;
+      await ready;
       return { db, user, downloads }[name] || null;
     }
   };
